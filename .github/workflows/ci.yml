@@ -53,9 +53,9 @@ jobs:
       - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
 
   # Dependency checks that ask the registry, not the machine: the answer is the
-  # same on every OS and Node version, so running them once per matrix entry
-  # bought no extra coverage and made a registry-side hiccup look like five
-  # separate failures. Here a failure is one clearly-labelled red job.
+  # same on every OS, so running them once per matrix entry bought no extra
+  # coverage and made a registry-side hiccup look like five separate failures.
+  # Here a failure is one clearly-labelled red job.
   supply-chain:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -69,9 +69,17 @@ jobs:
         with:
           persist-credentials: false
 
+      # Node 24.x, not the 22.x floor the test matrix covers: this job's
+      # registry checks run through the bundled npm, and npm 10 (bundled
+      # with Node 22) cannot verify some current package attestations —
+      # `npm audit signatures` fails with EMISSINGSIGNATUREKEY on packages
+      # whose attestation npm 11 (bundled with Node 24) verifies cleanly.
+      # The checks here ask the registry, not the runtime, so the newer
+      # line loses no coverage; Node 22 compatibility stays gated by the
+      # test matrix.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22.x
+          node-version: 24.x
           check-latest: true
           cache: npm
 
