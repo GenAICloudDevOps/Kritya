@@ -4,6 +4,26 @@ All notable changes to kritya are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.75-beta] — 2026-12-24
+
+### Changed
+
+- **Dependencies bumped.** docx 9.15.4 → 9.20.0; electron 45.3.4 → 45.8.2;
+  eslint 10.15.0 → 10.17.0; lint-staged 17.6.1 → 17.7.1; mammoth 1.13.0 →
+  1.13.1; minimatch 11.0.3 → 11.0.22; openai 7.59.0 → 7.82.1; prettier
+  3.10.1 → 3.10.3; tar 7.5.22 → 8.2.0 (now pinned to `^8.0.2` via
+  overrides); typescript-eslint 8.73.0 → 8.77.0; undici 8.12.4 → 8.14.1.
+  Tooling and transitive updates ride along, including @types/node,
+  @types/react, brace-expansion, cross-spawn, glob, globals and image-size.
+- **CI actions bumped.** step-security/harden-runner 2.22.4 → 2.24.0;
+  actions/setup-node 7.1.0 → 7.2.0; github/codeql-action 4.39.3 → 4.39.7;
+  ossf/scorecard-action 2.5.0 → 2.6.0.
+
+### Fixed
+
+- **CI supply-chain job.** It now runs on Node 24, and the package and
+  supply-chain jobs allow the release-assets egress endpoint they need.
+
 ## [0.8.74-beta] — 2026-11-18
 
 ### Changed
