@@ -4,6 +4,16 @@ All notable changes to kritya are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.76-beta] — 2026-12-30
+
+### Changed
+
+- **Dependencies bumped.** ajv 8.20.0 → 8.21.0; docx 9.20.0 → 9.22.0;
+  electron 45.8.2 → 45.8.3; minimatch 11.0.22 → 11.0.31; tar 8.2.0 →
+  8.2.3; tsx 4.23.16 → 4.23.18; typescript-eslint 8.77.0 → 8.79.0.
+  Transitive updates ride along.
+- **CI actions bumped.** step-security/harden-runner 2.24.0 → 2.24.1.
+
 ## [0.8.75-beta] — 2026-12-24
 
 ### Changed
